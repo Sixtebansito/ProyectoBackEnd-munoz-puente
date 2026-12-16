@@ -26,7 +26,7 @@ Este backend replica el núcleo de HubSpot CRM:
 | Herramienta | Uso |
 |---|---|
 | Java 27 | Lenguaje |
-| Spring Boot 4.1.2 (Web MVC) | API REST |
+| Spring Boot 4.2.0 (Web MVC) | API REST |
 | Spring Data JPA / Hibernate | Persistencia y ORM |
 | PostgreSQL | Base de datos relacional |
 | Lombok | Getters, setters y constructores (`@Data`) |
@@ -61,16 +61,18 @@ Negocio  1 ──< N  Tarea / Nota
 
 Todas las entidades tienen `id`, `fechaCreacion` y `fechaActualizacion` (automáticas).
 
-### Enumeraciones
+### Valores de los campos de estado
 
-| Enum | Valores |
+Por ahora estos campos se guardan como **texto (`String`)**, sin enums. Estos son los valores que se usan:
+
+| Entidad.campo | Valores |
 |---|---|
-| `Rol` | `ADMIN`, `VENDEDOR` |
-| `EstadoContacto` | `SUSCRIPTOR`, `LEAD`, `LEAD_CALIFICADO`, `OPORTUNIDAD`, `CLIENTE`, `INACTIVO` |
-| `EtapaNegocio` | `CALIFICACION`, `REUNION_AGENDADA`, `PROPUESTA_ENVIADA`, `NEGOCIACION`, `GANADO`, `PERDIDO` |
-| `TipoTarea` | `LLAMADA`, `EMAIL`, `REUNION`, `SEGUIMIENTO` |
-| `EstadoTarea` | `PENDIENTE`, `EN_PROGRESO`, `COMPLETADA` |
-| `Prioridad` | `BAJA`, `MEDIA`, `ALTA` |
+| `Usuario.rol` | `ADMIN`, `VENDEDOR` |
+| `Contacto.estado` | `SUSCRIPTOR`, `LEAD`, `LEAD_CALIFICADO`, `OPORTUNIDAD`, `CLIENTE`, `INACTIVO` |
+| `Negocio.etapa` | `CALIFICACION`, `REUNION_AGENDADA`, `PROPUESTA_ENVIADA`, `NEGOCIACION`, `GANADO`, `PERDIDO` |
+| `Tarea.tipo` | `LLAMADA`, `EMAIL`, `REUNION`, `SEGUIMIENTO` |
+| `Tarea.estado` | `PENDIENTE`, `EN_PROGRESO`, `COMPLETADA` |
+| `Tarea.prioridad` | `BAJA`, `MEDIA`, `ALTA` |
 
 ---
 
@@ -94,14 +96,7 @@ ProyectoBackEnd-munoz-puente/
         │   ├── Contacto.java
         │   ├── Negocio.java
         │   ├── Tarea.java
-        │   ├── Nota.java
-        │   └── enums/
-        │       ├── Rol.java
-        │       ├── EstadoContacto.java
-        │       ├── EtapaNegocio.java
-        │       ├── TipoTarea.java
-        │       ├── EstadoTarea.java
-        │       └── Prioridad.java
+        │   └── Nota.java
         ├── repository/                   # Acceso a datos (JpaRepository)
         │   ├── UsuarioRepository.java
         │   ├── EmpresaRepository.java
@@ -134,7 +129,20 @@ ProyectoBackEnd-munoz-puente/
 
 ---
 
-## 5. Endpoints
+## 5. División del trabajo
+
+Cada integrante trabaja en su propia rama y la integra a `main` mediante Pull Request.
+
+| Integrante | Rama | Entidades (model, repository, service, controller) |
+|---|---|---|
+| Esteban Muñoz | `Esteban` | `Usuario`, `Empresa`, `Contacto` |
+| Kevin Puente | `Kevin` | `Negocio`, `Tarea`, `Nota` |
+
+Los modelos de `Negocio`, `Tarea` y `Nota` dependen de `Usuario`, `Empresa` y `Contacto`, por lo que los modelos de Esteban se integran a `main` primero.
+
+---
+
+## 6. Endpoints
 
 Puerto por defecto: `9090`. Todas las entidades tienen CRUD completo:
 
@@ -181,7 +189,7 @@ POST /api/negocios
 
 ---
 
-## 6. Cómo ejecutarlo
+## 7. Cómo ejecutarlo
 
 1. Crear la base de datos en PostgreSQL:
 
@@ -207,8 +215,9 @@ POST /api/negocios
 
 ---
 
-## 7. Próximos pasos
+## 8. Próximos pasos
 
+- [ ] Convertir los campos de estado (`rol`, `estado`, `etapa`, `tipo`, `prioridad`) a enums.
 - [ ] DTOs y validaciones (`@Valid`, `@NotBlank`, `@Email`).
 - [ ] Manejo global de errores con `@RestControllerAdvice`.
 - [ ] Autenticación con Spring Security + JWT (roles `ADMIN` / `VENDEDOR`).
