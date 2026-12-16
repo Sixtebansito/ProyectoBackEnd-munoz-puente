@@ -1,6 +1,5 @@
 package com.munozpuente.crm.model;
 
-import com.munozpuente.crm.model.enums.EstadoContacto;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
@@ -25,8 +24,7 @@ public class Contacto {
     private String telefono;
     private String cargo;
 
-    @Enumerated(EnumType.STRING)
-    private EstadoContacto estado;
+    private String estado;
 
     @ManyToOne
     @JoinColumn(name = "empresa_id")

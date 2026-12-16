@@ -1,6 +1,5 @@
 package com.munozpuente.crm.model;
 
-import com.munozpuente.crm.model.enums.Rol;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
@@ -21,8 +20,7 @@ public class Usuario {
     @Column(unique = true)
     private String email;
 
-    @Enumerated(EnumType.STRING)
-    private Rol rol;
+    private String rol;
 
     private boolean activo = true;
 
