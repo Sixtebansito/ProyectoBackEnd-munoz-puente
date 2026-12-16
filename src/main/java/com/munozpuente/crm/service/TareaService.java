@@ -1,7 +1,6 @@
 package com.munozpuente.crm.service;
 
 import com.munozpuente.crm.model.Tarea;
-import com.munozpuente.crm.model.EstadoTarea;
 import com.munozpuente.crm.repository.TareaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -58,6 +57,6 @@ public class TareaService {
     }
 
     public List<Tarea> vencidas() {
-        return repository.findByFechaVencimientoBeforeAndEstadoNot(LocalDate.now(), EstadoTarea.COMPLETADA);
+        return repository.findByFechaVencimientoBeforeAndEstadoNot(LocalDate.now(), "COMPLETADA");
     }
 }

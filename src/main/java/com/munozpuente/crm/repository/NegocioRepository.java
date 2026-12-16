@@ -1,17 +1,16 @@
 package com.munozpuente.crm.repository;
 
 import com.munozpuente.crm.model.Negocio;
-import com.munozpuente.crm.model.EtapaNegocio;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 
 public interface NegocioRepository extends JpaRepository<Negocio, Integer> {
-    List<Negocio> findByEtapa(EtapaNegocio etapa);
+    List<Negocio> findByEtapa(String etapa);
 
     interface Conteo {
-        EtapaNegocio getEtapa();
+        String getEtapa();
         long getCantidad();
     }
 

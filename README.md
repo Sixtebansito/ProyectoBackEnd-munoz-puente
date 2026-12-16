@@ -63,7 +63,7 @@ Todas las entidades tienen `id`, `fechaCreacion` y `fechaActualizacion` (automá
 
 ### Valores de los campos de estado
 
-Los valores se guardan como texto. Usuario y Contacto usan String. Negocio y Tarea usan enums y reciben los nombres en mayúsculas.
+Todos estos campos usan `String`. Envía los valores en mayúsculas.
 
 | Entidad.campo | Valores |
 |---|---|
@@ -217,7 +217,6 @@ POST /api/negocios
 
 ## 8. Próximos pasos
 
-- [ ] Convertir Usuario.rol y Contacto.estado a enums.
 - [ ] DTOs y validaciones (`@Valid`, `@NotBlank`, `@Email`).
 - [ ] Manejo global de errores con `@RestControllerAdvice`.
 - [ ] Autenticación con Spring Security + JWT (roles `ADMIN` / `VENDEDOR`).

@@ -21,9 +21,8 @@ public class Negocio {
 
     private BigDecimal monto;
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private EtapaNegocio etapa = EtapaNegocio.CALIFICACION;
+    private String etapa = "CALIFICACION";
 
     private LocalDate fechaCierreEstimada;
 

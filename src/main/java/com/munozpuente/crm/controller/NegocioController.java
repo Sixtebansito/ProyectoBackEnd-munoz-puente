@@ -1,7 +1,6 @@
 package com.munozpuente.crm.controller;
 
 import com.munozpuente.crm.model.Negocio;
-import com.munozpuente.crm.model.EtapaNegocio;
 import com.munozpuente.crm.service.NegocioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -44,17 +43,17 @@ public class NegocioController {
     }
 
     @GetMapping("/etapa/{etapa}")
-    public List<Negocio> porEtapa(@PathVariable EtapaNegocio etapa) {
+    public List<Negocio> porEtapa(@PathVariable String etapa) {
         return service.porEtapa(etapa);
     }
 
     @PatchMapping("/{id}/etapa/{etapa}")
-    public ResponseEntity<Negocio> cambiarEtapa(@PathVariable int id, @PathVariable EtapaNegocio etapa) {
+    public ResponseEntity<Negocio> cambiarEtapa(@PathVariable int id, @PathVariable String etapa) {
         return ResponseEntity.of(service.cambiarEtapa(id, etapa));
     }
 
     @GetMapping("/pipeline")
-    public Map<EtapaNegocio, Long> pipeline() {
+    public Map<String, Long> pipeline() {
         return service.pipeline();
     }
 }

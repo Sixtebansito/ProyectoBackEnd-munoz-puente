@@ -21,16 +21,13 @@ public class Tarea {
     @Column(columnDefinition = "text")
     private String descripcion;
 
-    @Enumerated(EnumType.STRING)
-    private TipoTarea tipo;
+    private String tipo;
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private EstadoTarea estado = EstadoTarea.PENDIENTE;
+    private String estado = "PENDIENTE";
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Prioridad prioridad = Prioridad.MEDIA;
+    private String prioridad = "MEDIA";
 
     private LocalDate fechaVencimiento;
 
