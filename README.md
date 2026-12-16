@@ -63,7 +63,7 @@ Todas las entidades tienen `id`, `fechaCreacion` y `fechaActualizacion` (automá
 
 ### Valores de los campos de estado
 
-Por ahora estos campos se guardan como **texto (`String`)**, sin enums. Estos son los valores que se usan:
+Los valores se guardan como texto. Usuario y Contacto usan String. Negocio y Tarea usan enums y reciben los nombres en mayúsculas.
 
 | Entidad.campo | Valores |
 |---|---|
@@ -217,10 +217,16 @@ POST /api/negocios
 
 ## 8. Próximos pasos
 
-- [ ] Convertir los campos de estado (`rol`, `estado`, `etapa`, `tipo`, `prioridad`) a enums.
+- [ ] Convertir Usuario.rol y Contacto.estado a enums.
 - [ ] DTOs y validaciones (`@Valid`, `@NotBlank`, `@Email`).
 - [ ] Manejo global de errores con `@RestControllerAdvice`.
 - [ ] Autenticación con Spring Security + JWT (roles `ADMIN` / `VENDEDOR`).
 - [ ] Paginación y filtros en los listados.
 - [ ] Script SQL con datos de prueba y colección de Postman.
-- [ ] Tests unitarios y de integración.
+- [ ] Ampliar las pruebas a usuarios, empresas y contactos.
+
+## 9. Pruebas
+
+Ejecuta `./mvnw test` (Windows ` .\mvnw.cmd test`) con Java 27. Las pruebas usan H2 en memoria en modo PostgreSQL.
+
+El pipeline incluye las etapas vacías con valor cero. Los negocios empiezan en CALIFICACION por defecto. Las tareas empiezan en PENDIENTE con prioridad MEDIA. Usa fechas YYYY-MM-DD para fechaVencimiento. Solo se consideran vencidas las tareas sin completar con fecha anterior al día actual del servidor.
